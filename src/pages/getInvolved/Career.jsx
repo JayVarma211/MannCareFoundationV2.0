@@ -16,17 +16,17 @@ export default function Career() {
 
   return (
     <>
-      <PageHero desktop={img("/get-involved/hero4.jpeg")} mobile={img("/get-involved/mobile-slide4.jpeg")} alt="Careers" className="h-[70vh] md:h-[85vh]" />
+      <PageHero desktop={img("/get-involved/hero4.jpeg")} mobile={img("/get-involved/mobile-slide4.jpeg")} alt="Careers" className="md:h-[85vh]" />
 
-      <section className="py-16 px-5 text-center">
+      <section className="py-10 md:py-16 px-4 sm:px-5 text-center">
         <div className="max-w-[850px] mx-auto">
-          <span className="inline-block text-xs font-semibold tracking-widest uppercase text-pink-brand bg-pink-light rounded-full px-4 py-1.5 mb-5">
+          <span className="inline-block text-[11px] md:text-xs font-semibold tracking-[0.16em] md:tracking-widest uppercase text-pink-brand bg-pink-light rounded-full px-3 md:px-4 py-1 md:py-1.5 mb-4 md:mb-5">
             JOIN OUR TEAM
           </span>
-          <h1 className="font-display text-4xl md:text-5xl font-bold mb-4">
+          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
             Turn Your Passion Into Impact
           </h1>
-          <p className="text-lg text-ink-soft">
+          <p className="text-base md:text-lg text-ink-soft">
             Join MANN CARE FOUNDATION and become part of a mission dedicated to empowering women,
             educating children, promoting health, and creating lasting change in communities across
             India.
@@ -34,13 +34,13 @@ export default function Career() {
         </div>
       </section>
 
-      <section className="py-12 px-5 bg-pink-pale/60">
-        <div className="max-w-[1150px] mx-auto grid lg:grid-cols-2 gap-12 items-start">
+      <section className="py-10 md:py-12 px-4 sm:px-5 bg-pink-pale/60">
+        <div className="max-w-[1150px] mx-auto grid lg:grid-cols-2 gap-8 md:gap-12 items-start">
           <div>
-            <span className="text-xs font-semibold tracking-widest uppercase text-pink-brand">
+            <span className="text-[11px] md:text-xs font-semibold tracking-[0.16em] md:tracking-widest uppercase text-pink-brand">
               CAREERS AT MANN CARE FOUNDATION
             </span>
-            <h2 className="font-display text-3xl md:text-4xl font-bold mt-3 mb-5">
+            <h2 className="font-display text-[26px] leading-tight md:text-4xl font-bold mt-3 mb-5">
               Build a Career That <span className="gradient-text">Creates Impact</span>
             </h2>
             <p className="text-ink-soft mb-8">
@@ -48,7 +48,7 @@ export default function Career() {
               lives of women, children, and communities in need. Join a team that works with
               compassion, purpose, and dedication to build a better tomorrow.
             </p>
-            <div className="grid sm:grid-cols-2 gap-5">
+            <div className="grid sm:grid-cols-2 gap-4 md:gap-5">
               {points.map((pt) => (
                 <div key={pt.title} className="bg-white rounded-2xl border border-border-pink p-5 shadow-pink-sm">
                   <h3 className="font-bold mb-1.5">{pt.icon} {pt.title}</h3>
@@ -58,7 +58,7 @@ export default function Career() {
             </div>
           </div>
 
-          <div className="bg-white rounded-[28px] border border-border-pink p-8 md:p-10 shadow-pink-lg">
+          <div className="bg-white rounded-[24px] md:rounded-[28px] border border-border-pink p-6 md:p-10 shadow-pink-lg">
             {submitted ? (
               <div className="text-center py-10">
                 <i className="fas fa-check-circle text-5xl text-pink-brand mb-4"></i>
@@ -72,10 +72,10 @@ export default function Career() {
                   Take the first step towards a meaningful career.
                 </p>
                 <div className="space-y-4">
-                  <input type="text" placeholder="Your Full Name" className={inputCls} required />
-                  <input type="email" placeholder="Email Address" className={inputCls} required />
-                  <input type="tel" placeholder="Phone Number" className={inputCls} required />
-                  <textarea rows={5} placeholder="Tell us about yourself" className={inputCls}></textarea>
+                  <input type="text" aria-label="Your full name" placeholder="Your Full Name" className={inputCls} required />
+                  <input type="email" aria-label="Email address" placeholder="Email Address" className={inputCls} required />
+                  <input type="tel" aria-label="Phone number" placeholder="Phone Number" className={inputCls} required />
+                  <textarea aria-label="Tell us about yourself" rows={5} placeholder="Tell us about yourself" className={inputCls}></textarea>
                   <button
                     type="button"
                     onClick={() => setSubmitted(true)}

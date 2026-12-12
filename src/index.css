@@ -27,6 +27,12 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Anchor targets should clear the fixed navbar */
+[id] {
+  scroll-margin-top: 88px;
 }
 
 body {
@@ -99,6 +105,24 @@ img {
 }
 .marquee-track:hover { animation-play-state: paused; }
 
+/* Partner logos: seamless continuous loop (no hover pause) */
+.marquee-loop {
+  animation: marquee 38s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .marquee-loop {
+    animation: none;
+  }
+}
+
 /* Hide scrollbar for horizontal scroll */
 .scrollbar-hide::-webkit-scrollbar { display: none; }
 .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Long strings (bank accounts, emails) must never overflow on small screens */
+.break-anywhere {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}

@@ -4,8 +4,7 @@
 // Route: /projects/:slug  (e.g. /projects/poshan)
 // =====================================================
 
-const imgs = import.meta.glob('/src/assets/images/**/*.{jpeg,jpg,JPG,png,gif,webp,svg,ico}', { eager: true, query: '?url' })
-const img = (path) => { const v = imgs[`/src/assets/images${path}`]; if (!v) return path; return typeof v === 'string' ? v : v.default || path }
+import { img } from "../utils/images";
 
 export const projects = [
   {

@@ -1,11 +1,14 @@
-const imageMap = import.meta.glob('/src/assets/images/**/*.{jpeg,jpg,JPG,png,gif,webp,svg,ico}', {
+// All photos are served from the compressed WebP set in /optimized.
+// The originals stay in the repo untouched; scripts/optimize-images.mjs rebuilds the set.
+const optimizedMap = import.meta.glob('/src/assets/images/optimized/**/*.webp', {
   eager: true,
   query: '?url',
 })
 
+function resolve(mod) {
+  return typeof mod === 'string' ? mod : mod?.default
+}
+
 export function img(path) {
-  const key = `/src/assets/images${path}`
-  const val = imageMap[key]
-  if (!val) return path
-  return typeof val === 'string' ? val : val.default || path
+  return resolve(optimizedMap[`/src/assets/images/optimized${path}.webp`]) || path
 }

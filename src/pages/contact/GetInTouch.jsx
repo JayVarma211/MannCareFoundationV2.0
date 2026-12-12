@@ -49,20 +49,20 @@ const banks = [
 export default function GetInTouch() {
   return (
     <>
-      <PageHero desktop={img("/contact/hero1.jpeg")} mobile={img("/contact/mobile-slide1.jpeg")} alt="Get In Touch" className="h-[70vh] md:h-[85vh]" />
+      <PageHero desktop={img("/contact/hero1.jpeg")} mobile={img("/contact/mobile-slide1.jpeg")} alt="Get In Touch" className="md:h-[85vh]" />
 
       {/* Contact cards */}
-      <section className="py-16 px-5">
-        <div className="max-w-[1100px] mx-auto grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <section className="py-10 md:py-16 px-4 sm:px-5">
+        <div className="max-w-[1100px] mx-auto grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
           {cards.map((c, i) => (
             <Reveal key={c.title} delay={i * 80}>
-              <div className="bg-white rounded-[24px] border border-border-pink p-8 text-center shadow-pink-sm hover:-translate-y-2 hover:shadow-pink-lg transition-all h-full">
+              <div className="bg-white rounded-[24px] border border-border-pink p-6 md:p-8 text-center shadow-pink-sm hover:-translate-y-2 hover:shadow-pink-lg transition-all h-full">
                 <span className="h-14 w-14 mx-auto mb-4 rounded-full bg-pink-light text-pink-brand flex items-center justify-center text-xl">
                   <i className={`fa-solid ${c.icon}`}></i>
                 </span>
                 <h3 className="font-display text-lg font-bold mb-3">{c.title}</h3>
                 {c.lines.map((l) => (
-                  <p key={l} className="text-sm text-ink-soft">{l}</p>
+                  <p key={l} className="text-sm text-ink-soft break-anywhere">{l}</p>
                 ))}
               </div>
             </Reveal>
@@ -71,9 +71,9 @@ export default function GetInTouch() {
       </section>
 
       {/* About */}
-      <section className="py-12 px-5 bg-pink-pale/60">
+      <section className="py-8 md:py-12 px-4 sm:px-5 bg-pink-pale/60">
         <div className="max-w-[850px] mx-auto text-center">
-          <h2 className="font-display text-3xl font-bold mb-4">About Us</h2>
+          <h2 className="font-display text-2xl md:text-3xl font-bold mb-4">About Us</h2>
           <p className="text-ink-soft mb-3">
             Mann Care Foundation is committed to empowering underprivileged and marginalized
             individuals through education, healthcare, livelihood support, skill development, and
@@ -87,14 +87,14 @@ export default function GetInTouch() {
       </section>
 
       {/* Map */}
-      <section className="py-16 px-5">
+      <section className="py-10 md:py-16 px-4 sm:px-5">
         <div className="max-w-[1000px] mx-auto">
-          <h2 className="font-display text-3xl font-bold text-center mb-8">Find Us</h2>
+          <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-6 md:mb-8">Find Us</h2>
           <div className="rounded-[24px] overflow-hidden shadow-pink-lg border border-border-pink">
             <iframe
               title="Mann Care Foundation Location"
               src="https://www.google.com/maps?q=Malad%20West%20Mumbai&output=embed"
-              className="w-full h-[380px] border-0"
+              className="w-full h-[260px] md:h-[380px] border-0"
               loading="lazy"
             ></iframe>
           </div>
@@ -102,24 +102,24 @@ export default function GetInTouch() {
       </section>
 
       {/* Contact form */}
-      <section className="py-16 px-5 bg-pink-pale/60" id="contact">
+      <section className="py-10 md:py-16 px-4 sm:px-5 bg-pink-pale/60" id="contact">
         <div className="max-w-[1200px] mx-auto">
-          <div className="text-center mb-12">
-            <span className="inline-block text-xs font-semibold tracking-widest uppercase text-pink-brand bg-pink-light rounded-full px-4 py-1.5 mb-4">
+          <div className="text-center mb-7 md:mb-12">
+            <span className="inline-block text-[11px] md:text-xs font-semibold tracking-[0.16em] md:tracking-widest uppercase text-pink-brand bg-pink-light rounded-full px-3 md:px-4 py-1 md:py-1.5 mb-3 md:mb-4">
               Get In Touch
             </span>
-            <h2 className="font-display text-3xl md:text-4xl font-bold">
+            <h2 className="font-display text-[26px] leading-tight md:text-4xl font-bold">
               Contact <span className="gradient-text">Us</span>
             </h2>
           </div>
 
-          <div className="grid lg:grid-cols-2 gap-10 items-stretch">
-            <Reveal className="space-y-5 flex flex-col justify-between">
-              <div className="flex gap-4 bg-white rounded-2xl border border-border-pink p-5 shadow-pink-sm flex-1">
+          <div className="grid lg:grid-cols-2 gap-6 md:gap-10 items-stretch">
+            <Reveal className="space-y-4 md:space-y-5 flex flex-col justify-between">
+              <div className="flex gap-3 md:gap-4 bg-white rounded-2xl border border-border-pink p-4 md:p-5 shadow-pink-sm flex-1">
                 <span className="h-11 w-11 shrink-0 rounded-full bg-pink-light text-pink-brand flex items-center justify-center">
                   <i className="fas fa-location-dot"></i>
                 </span>
-                <div>
+                <div className="min-w-0">
                   <strong className="block mb-1">Address</strong>
                   <p className="text-sm text-ink-soft">
                     Office No. 1708, One World, S.V.Road, Near N. M. High School, Malad (West),
@@ -127,11 +127,11 @@ export default function GetInTouch() {
                   </p>
                 </div>
               </div>
-              <div className="flex gap-4 bg-white rounded-2xl border border-border-pink p-5 shadow-pink-sm flex-1">
+              <div className="flex gap-3 md:gap-4 bg-white rounded-2xl border border-border-pink p-4 md:p-5 shadow-pink-sm flex-1">
                 <span className="h-11 w-11 shrink-0 rounded-full bg-pink-light text-pink-brand flex items-center justify-center">
                   <i className="fas fa-phone"></i>
                 </span>
-                <div>
+                <div className="min-w-0">
                   <strong className="block mb-1">Phone</strong>
                   <p className="text-sm text-ink-soft">
                     <a href="tel:+917039006300" className="hover:text-pink-brand">+91 70390 06300</a>
@@ -140,13 +140,13 @@ export default function GetInTouch() {
                   </p>
                 </div>
               </div>
-              <div className="flex gap-4 bg-white rounded-2xl border border-border-pink p-5 shadow-pink-sm flex-1">
+              <div className="flex gap-3 md:gap-4 bg-white rounded-2xl border border-border-pink p-4 md:p-5 shadow-pink-sm flex-1">
                 <span className="h-11 w-11 shrink-0 rounded-full bg-pink-light text-pink-brand flex items-center justify-center">
                   <i className="fas fa-envelope"></i>
                 </span>
-                <div>
+                <div className="min-w-0">
                   <strong className="block mb-1">Email</strong>
-                  <p className="text-sm text-ink-soft">
+                  <p className="text-sm text-ink-soft break-anywhere">
                     <a href="mailto:manncarefoundation@gmail.com" className="hover:text-pink-brand">
                       manncarefoundation@gmail.com
                     </a>
@@ -157,19 +157,19 @@ export default function GetInTouch() {
                   </p>
                 </div>
               </div>
-              <div className="flex gap-4 bg-white rounded-2xl border border-border-pink p-5 shadow-pink-sm flex-1">
+              <div className="flex gap-3 md:gap-4 bg-white rounded-2xl border border-border-pink p-4 md:p-5 shadow-pink-sm flex-1">
                 <span className="h-11 w-11 shrink-0 rounded-full bg-pink-light text-pink-brand flex items-center justify-center">
                   <i className="fas fa-building-columns"></i>
                 </span>
-                <div className="flex-1">
+                <div className="flex-1 min-w-0">
                   <strong className="block mb-3">Bank Details (Donations)</strong>
                   <div className="grid sm:grid-cols-2 gap-4">
                     {banks.map((opt) => (
                       <div key={opt.title}>
-                        <span className="inline-block text-[11px] font-semibold tracking-widest uppercase text-pink-brand bg-pink-light rounded-full px-3 py-1 mb-2">
+                        <span className="inline-block text-[10px] md:text-[11px] font-semibold tracking-[0.14em] md:tracking-widest uppercase text-pink-brand bg-pink-light rounded-full px-3 py-1 mb-2">
                           {opt.title}
                         </span>
-                        <p className="text-sm text-ink-soft space-y-1">
+                        <p className="text-[13px] md:text-sm text-ink-soft space-y-1 break-anywhere tabular-nums">
                           {opt.details.map((line) => (
                             <span key={line} className="block">{line}</span>
                           ))}

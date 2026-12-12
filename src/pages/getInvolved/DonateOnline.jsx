@@ -5,7 +5,7 @@ import { img } from "../../utils/images";
 export default function DonateOnline() {
   return (
     <>
-      <PageHero desktop={img("/get-involved/eee.jpeg")} mobile={img("/get-involved/mobile-slide3.jpeg")} alt="Donate Online" className="h-[70vh] md:h-[85vh]" />
+      <PageHero desktop={img("/projects/eee.jpeg")} mobile={img("/get-involved/mobile-slide3.jpeg")} alt="Donate Online" className="md:h-[85vh]" />
       <DonateSection />
     </>
   );
