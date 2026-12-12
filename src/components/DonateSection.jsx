@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { img } from "../utils/images";
+import QrZoom from "./QrZoom";
 
 // ============ DONATE SECTION + RAZORPAY ============
 // Original razorpay.js se convert kiya gaya.
@@ -124,20 +125,20 @@ export default function DonateSection() {
   };
 
   return (
-    <section className="relative py-20 px-5" id="donate">
+    <section className="relative py-14 md:py-20 px-4 sm:px-5" id="donate">
       <div className="max-w-[1100px] mx-auto">
-        <div className="grid lg:grid-cols-2 rounded-[32px] overflow-hidden shadow-pink-lg">
+        <div className="grid lg:grid-cols-2 rounded-[24px] md:rounded-[32px] overflow-hidden shadow-pink-lg">
           {/* Left */}
-          <div className="bg-gradient-to-br from-pink-brand to-pink-mid text-white p-10 lg:p-14">
-            <span className="inline-block text-xs font-semibold tracking-widest uppercase bg-white/20 rounded-full px-4 py-1.5 mb-5">
+          <div className="bg-gradient-to-br from-pink-brand to-pink-mid text-white p-6 sm:p-8 lg:p-14">
+            <span className="inline-block text-[11px] md:text-xs font-semibold tracking-[0.16em] md:tracking-widest uppercase bg-white/20 rounded-full px-3 md:px-4 py-1 md:py-1.5 mb-5">
               Make a Difference
             </span>
-            <h2 className="font-display text-3xl lg:text-4xl font-bold leading-snug mb-4">
+            <h2 className="font-display text-[26px] sm:text-3xl lg:text-4xl font-bold leading-snug mb-4">
               Join Hands With
               <br />
               MANN CARE FOUNDATION
             </h2>
-            <p className="text-white/90 mb-8">
+            <p className="text-white/90 text-[15px] md:text-base mb-6 md:mb-8">
               Become a reason someone lives with dignity, health, and hope. Every donation — big or
               small — creates a ripple of change that transforms lives.
             </p>
@@ -149,16 +150,17 @@ export default function DonateSection() {
           </div>
 
           {/* Right */}
-          <div className="bg-white p-10 lg:p-14">
-            <h3 className="font-display text-2xl font-bold mb-6">Choose Your Contribution</h3>
+          <div className="bg-white p-6 sm:p-8 lg:p-14">
+            <h3 className="font-display text-xl sm:text-2xl font-bold mb-6">Choose Your Contribution</h3>
 
-            <div className="grid grid-cols-4 gap-3 mb-4">
+            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3 mb-4">
               {AMOUNTS.map((a) => (
                 <button
                   key={a}
                   type="button"
+                  aria-pressed={selected === a && !custom}
                   onClick={() => { setSelected(a); setCustom(""); }}
-                  className={`rounded-xl py-3 font-semibold border transition ${
+                  className={`rounded-xl py-3.5 font-semibold border transition ${
                     selected === a && !custom
                       ? "bg-pink-brand text-white border-pink-brand shadow-pink-md"
                       : "border-border-pink text-ink-mid hover:border-pink-brand"
@@ -173,6 +175,7 @@ export default function DonateSection() {
             type="number"
             min="1"
             step="1"
+            aria-label="Custom donation amount in rupees"
             placeholder="Enter custom amount (₹)"
             value={custom}
             onChange={(e) => {
@@ -196,9 +199,10 @@ export default function DonateSection() {
               ))}
             </select>
 
-            <div className="grid grid-cols-2 gap-3 mb-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
               <input
                 type="text"
+                aria-label="First name"
                 placeholder="First Name *"
                 value={firstName}
                 onChange={(e) => setFirstName(e.target.value)}
@@ -207,6 +211,7 @@ export default function DonateSection() {
               />
               <input
                 type="text"
+                aria-label="Last name"
                 placeholder="Last Name *"
                 value={lastName}
                 onChange={(e) => setLastName(e.target.value)}
@@ -216,6 +221,7 @@ export default function DonateSection() {
             </div>
             <input
               type="tel"
+              aria-label="Contact number"
               placeholder="Contact Number *"
               maxLength={10}
               value={contact}
@@ -230,7 +236,7 @@ export default function DonateSection() {
               type="button"
               onClick={handleDonate}
               disabled={loading}
-              className="w-full bg-pink-brand text-white rounded-full py-4 font-bold text-lg shadow-pink-md hover:bg-pink-mid hover:-translate-y-0.5 transition disabled:opacity-60"
+              className="w-full bg-pink-brand text-white rounded-full py-4 font-bold text-base sm:text-lg shadow-pink-md hover:bg-pink-mid hover:-translate-y-0.5 transition disabled:opacity-60"
             >
               {loading ? (
                 <><i className="fas fa-spinner fa-spin mr-2"></i>Please wait...</>
@@ -245,20 +251,20 @@ export default function DonateSection() {
         </div>
 
         {/* Bank Details + QR Code */}
-        <div className="mt-8 bg-white rounded-[24px] border border-border-pink p-8 shadow-pink-sm">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="mt-6 md:mt-8 bg-white rounded-[24px] border border-border-pink p-5 md:p-8 shadow-pink-sm">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6">
             {BANK_OPTIONS.map((opt, i) => (
               <div key={opt.title} className="col-span-1 md:col-span-1">
-                <span className="inline-block text-xs font-semibold tracking-widest uppercase text-pink-brand bg-pink-light rounded-full px-4 py-1.5 mb-4">
+                <span className="inline-block text-[11px] md:text-xs font-semibold tracking-[0.14em] md:tracking-widest uppercase text-pink-brand bg-pink-light rounded-full px-3 md:px-4 py-1 md:py-1.5 mb-4">
                   {opt.title} — {opt.sub}
                 </span>
                 <div className="space-y-2">
                   {opt.details.map((line) => {
                     const [label, value] = line.split(": ");
                     return (
-                      <p key={line} className="text-sm text-ink-soft flex gap-2">
+                      <p key={line} className="text-[13px] md:text-sm text-ink-soft flex gap-2">
                         <span className="font-semibold text-ink shrink-0">{label}:</span>
-                        <span>{value}</span>
+                        <span className="min-w-0 break-anywhere tabular-nums">{value}</span>
                       </p>
                     );
                   })}
@@ -266,7 +272,12 @@ export default function DonateSection() {
               </div>
             ))}
             <div className="col-span-1 md:col-span-1 flex items-center justify-center">
-              <img src={img("/gpay-qr.jpeg")} alt="GPay QR Code" className="h-48 w-48 rounded-lg object-contain bg-white p-2" />
+              <QrZoom
+                src={img("/gpay-qr.jpeg")}
+                alt="GPay QR code"
+                caption="Scan & pay via GPay"
+                className="h-40 w-40 p-2 md:h-48 md:w-48"
+              />
             </div>
           </div>
         </div>

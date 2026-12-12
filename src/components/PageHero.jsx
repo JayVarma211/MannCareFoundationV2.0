@@ -2,10 +2,14 @@
 import { img } from "../utils/images";
 export default function PageHero({ desktop, mobile, alt = "", className = "" }) {
   return (
-    <section className="w-full">
+    <section className="w-full overflow-hidden">
       <picture>
-        {mobile && <source media="(max-width:768px)" srcSet={mobile} />}
-        <img src={desktop} alt={alt} className={`w-full h-auto object-cover ${className}`} />
+        {mobile && <source media="(max-width: 767px)" srcSet={mobile} />}
+        <img
+          src={desktop}
+          alt={alt}
+          className={`w-full object-cover max-md:h-auto ${className}`}
+        />
       </picture>
     </section>
   );

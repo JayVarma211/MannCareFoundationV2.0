@@ -10,11 +10,11 @@ import Reveal from "../../components/Reveal";
 
 function Head({ tag, title }) {
   return (
-    <div className="text-center mb-12">
-      <span className="inline-block text-xs font-semibold tracking-widest uppercase text-pink-brand bg-pink-light rounded-full px-4 py-1.5 mb-4">
+    <div className="text-center mb-7 md:mb-12">
+      <span className="inline-block text-[11px] md:text-xs font-semibold tracking-[0.16em] md:tracking-widest uppercase text-pink-brand bg-pink-light rounded-full px-3 md:px-4 py-1 md:py-1.5 mb-3 md:mb-4">
         {tag}
       </span>
-      <h2 className="font-display text-3xl md:text-4xl font-bold">{title}</h2>
+      <h2 className="font-display text-[26px] leading-tight md:text-4xl font-bold">{title}</h2>
     </div>
   );
 }
@@ -38,27 +38,24 @@ export default function ProjectDetail() {
 
   return (
     <>
-      <PageHero desktop={p.heroImg} mobile={p.heroImgMobile} alt={p.name} className="h-[70vh] md:h-[85vh]" />
+      <PageHero desktop={p.heroImg} mobile={p.heroImgMobile} alt={p.name} className="md:h-[85vh]" />
 
       {/* HERO */}
-      <section className="py-16 px-5 text-center">
+      <section className="py-10 md:py-16 px-4 sm:px-5 text-center">
         <div className="max-w-[900px] mx-auto">
-          <span className="inline-block text-xs font-semibold tracking-widest uppercase text-pink-brand bg-pink-light rounded-full px-4 py-1.5 mb-5">
+          <span className="inline-block text-[11px] md:text-xs font-semibold tracking-[0.16em] md:tracking-widest uppercase text-pink-brand bg-pink-light rounded-full px-3 md:px-4 py-1 md:py-1.5 mb-4 md:mb-5">
             {p.badge}
           </span>
-          <h1 className="font-display text-4xl md:text-5xl font-bold mb-4">{p.name}</h1>
-          <p className="text-lg text-ink-soft mb-10" style={{ textAlign: 'justify' }}>{p.subtitle}</p>
+          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold mb-4">{p.name}</h1>
+          <p className="text-base md:text-lg text-ink-soft mb-8 md:mb-10">{p.subtitle}</p>
 
           <Reveal>
-            <div className="bg-white rounded-[28px] border border-border-pink shadow-pink-lg p-8 md:p-12 text-center">
+            <div className="bg-white rounded-[24px] md:rounded-[28px] border border-border-pink shadow-pink-lg p-6 md:p-12 text-center">
               <h2 className="font-display text-2xl md:text-3xl font-bold mb-4">{p.card.title}</h2>
-              <p className="text-ink-soft mb-6 group flex items-start gap-3 text-left" style={{ textAlign: 'justify' }}>
-                <i className="fas fa-arrow-right mt-1.5 shrink-0 text-pink-brand opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300"></i>
-                <span>{p.card.text}</span>
-              </p>
+              <p className="text-ink-soft mb-6 md:mb-8">{p.card.text}</p>
               <a
                 href="#pp-impact"
-                className="inline-flex items-center gap-2 bg-pink-brand text-white px-7 py-3 rounded-full font-semibold shadow-pink-md hover:bg-pink-mid transition"
+                className="inline-flex items-center justify-center gap-2 bg-pink-brand text-white px-7 py-3 rounded-full font-semibold shadow-pink-md hover:bg-pink-mid transition"
               >
                 Explore Impact
               </a>
@@ -69,16 +66,16 @@ export default function ProjectDetail() {
 
       {/* GALLERY */}
       {p.gallery && p.gallery.length > 0 && (
-        <section className="py-16 px-5 bg-pink-pale/60">
+        <section className="py-10 md:py-16 px-4 sm:px-5 bg-pink-pale/60">
           <div className="max-w-[1100px] mx-auto">
-            <div className="text-center mb-10">
-              <span className="inline-block text-xs font-semibold tracking-widest uppercase text-pink-brand bg-pink-light rounded-full px-4 py-1.5 mb-4">
+            <div className="text-center mb-7 md:mb-10">
+              <span className="inline-block text-[11px] md:text-xs font-semibold tracking-[0.16em] md:tracking-widest uppercase text-pink-brand bg-pink-light rounded-full px-3 md:px-4 py-1 md:py-1.5 mb-3 md:mb-4">
                 Gallery
               </span>
-              <h2 className="font-display text-3xl md:text-4xl font-bold">Glimpses From The Field</h2>
+              <h2 className="font-display text-[26px] leading-tight md:text-4xl font-bold">Glimpses From The Field</h2>
               <div className="h-1 w-16 bg-pink-brand rounded-full mx-auto mt-5"></div>
             </div>
-            <div className={`grid grid-cols-2 gap-5 ${p.galleryCols === 2 ? "" : "md:grid-cols-3"}`}>
+            <div className={`grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-5 ${p.galleryCols === 2 ? "" : "md:grid-cols-3"}`}>
               {p.gallery.map((src, i) => (
                 <Reveal key={src} delay={i * 60}>
                   <figure
@@ -89,9 +86,9 @@ export default function ProjectDetail() {
                       src={src}
                       alt={`${p.name} gallery ${i + 1}`}
                       loading="lazy"
-                      className="h-72 md:h-80 w-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="aspect-[4/3] h-auto w-full object-cover group-hover:scale-105 transition-transform duration-500 md:aspect-auto md:h-80"
                     />
-                    <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-pink-brand/80 to-transparent text-white text-sm font-medium px-4 py-3 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-pink-brand/80 to-transparent text-white text-sm font-medium px-4 py-3 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
                       View
                     </figcaption>
                   </figure>
@@ -103,27 +100,31 @@ export default function ProjectDetail() {
       )}
 
       {/* ABOUT */}
-      <section className="py-16 px-5 bg-pink-pale/60">
+      <section className="py-10 md:py-16 px-4 sm:px-5 bg-pink-pale/60">
         <div className="max-w-[1000px] mx-auto">
           <Head tag="About The Initiative" title={p.aboutHeading} />
-          <div className="grid md:grid-cols-2 gap-7">
+          <div className="grid md:grid-cols-2 gap-5 md:gap-7">
             <Reveal>
-              <div className="bg-white rounded-[24px] border border-border-pink p-8 shadow-pink-sm h-full hover:scale-[1.02] hover:shadow-pink-lg transition-all duration-500 relative overflow-hidden group">
+              <div className="bg-white rounded-[24px] border border-border-pink p-6 md:p-8 shadow-pink-sm h-full hover:scale-[1.02] hover:shadow-pink-lg transition-all duration-500 relative overflow-hidden group">
                 <div className="absolute inset-0 bg-gradient-to-t from-pink-pale/0 to-pink-pale/0 group-hover:from-pink-pale/40 transition-all duration-500"></div>
                 <div className="relative z-10">
-                  <span className="inline-block text-3xl mb-3 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-500">🎯</span>
-                  <h3 className="font-display text-xl font-bold mb-3 text-pink-brand">Our Mission</h3>
-                  <p className="text-ink-soft" style={{ textAlign: 'justify' }}>{p.mission}</p>
+                  <div className="mb-3 flex items-center gap-3">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-pink-pale text-xl transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">🎯</span>
+                    <h3 className="font-display text-lg font-bold text-pink-brand md:text-xl">Our Mission</h3>
+                  </div>
+                  <p className="text-ink-soft text-[15px] md:text-base text-left">{p.mission}</p>
                 </div>
               </div>
             </Reveal>
             <Reveal delay={100}>
-              <div className="bg-white rounded-[24px] border border-border-pink p-8 shadow-pink-sm h-full hover:scale-[1.02] hover:shadow-pink-lg transition-all duration-500 relative overflow-hidden group">
+              <div className="bg-white rounded-[24px] border border-border-pink p-6 md:p-8 shadow-pink-sm h-full hover:scale-[1.02] hover:shadow-pink-lg transition-all duration-500 relative overflow-hidden group">
                 <div className="absolute inset-0 bg-gradient-to-t from-pink-pale/0 to-pink-pale/0 group-hover:from-pink-pale/40 transition-all duration-500"></div>
                 <div className="relative z-10">
-                  <span className="inline-block text-3xl mb-3 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-500">💡</span>
-                  <h3 className="font-display text-xl font-bold mb-3 text-pink-brand">Why It Matters</h3>
-                  <p className="text-ink-soft" style={{ textAlign: 'justify' }}>{p.whyItMatters}</p>
+                  <div className="mb-3 flex items-center gap-3">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-pink-pale text-xl transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">💡</span>
+                    <h3 className="font-display text-lg font-bold text-pink-brand md:text-xl">Why It Matters</h3>
+                  </div>
+                  <p className="text-ink-soft text-[15px] md:text-base text-left">{p.whyItMatters}</p>
                 </div>
               </div>
             </Reveal>
@@ -132,13 +133,13 @@ export default function ProjectDetail() {
       </section>
 
       {/* SERVICES */}
-      <section className="py-16 px-5">
+      <section className="py-10 md:py-16 px-4 sm:px-5">
         <div className="max-w-[1100px] mx-auto">
           <Head tag={p.servicesTag} title={p.servicesHeading} />
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
             {p.services.map((s, i) => (
               <Reveal key={s.title} delay={i * 80}>
-                <div className="bg-white rounded-[24px] border border-border-pink p-7 text-center shadow-pink-sm hover:shadow-pink-lg hover:-translate-y-2 transition-all h-full">
+                <div className="bg-white rounded-[24px] border border-border-pink p-5 md:p-7 text-center shadow-pink-sm hover:shadow-pink-lg hover:-translate-y-2 transition-all h-full">
                   <span className="text-4xl block mb-4">{s.icon}</span>
                   <h3 className="font-display font-bold mb-2">{s.title}</h3>
                   <p className="text-sm text-ink-soft">{s.desc}</p>
@@ -150,14 +151,14 @@ export default function ProjectDetail() {
       </section>
 
       {/* BENEFICIARIES */}
-      <section className="py-16 px-5 bg-pink-pale/60">
+      <section className="py-10 md:py-16 px-4 sm:px-5 bg-pink-pale/60">
         <div className="max-w-[1000px] mx-auto">
           <Head tag={p.beneficiariesTag} title={p.beneficiariesHeading} />
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-5">
             {p.beneficiaries.map((b) => (
               <div
                 key={b}
-                className="bg-white rounded-2xl border border-border-pink px-6 py-5 font-medium shadow-pink-sm text-center"
+                className="bg-white rounded-2xl border border-border-pink px-5 py-4 md:px-6 md:py-5 font-medium shadow-pink-sm text-center"
               >
                 {b}
               </div>
@@ -167,13 +168,13 @@ export default function ProjectDetail() {
       </section>
 
       {/* IMPACT */}
-      <section className="py-16 px-5" id="pp-impact">
+      <section className="py-10 md:py-16 px-4 sm:px-5" id="pp-impact">
         <div className="max-w-[1100px] mx-auto">
           <Head tag="Impact Vision" title={p.impactHeading} />
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-3 gap-4 md:gap-6">
             {p.impact.map((im, i) => (
               <Reveal key={im.title} delay={i * 80}>
-                <div className="bg-white rounded-[24px] border border-border-pink p-8 shadow-pink-sm h-full">
+                <div className="bg-white rounded-[24px] border border-border-pink p-6 md:p-8 shadow-pink-sm h-full">
                   <h3 className="font-display text-lg font-bold mb-3 text-pink-brand">{im.title}</h3>
                   <p className="text-sm text-ink-soft">{im.desc}</p>
                 </div>
@@ -184,15 +185,15 @@ export default function ProjectDetail() {
       </section>
 
       {/* CTA */}
-      <section className="py-5 px-5 bg-gradient-to-br from-pink-brand to-pink-mid text-white">
-        <div className="max-w-[1200px] mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <section className="py-8 md:py-5 px-4 sm:px-5 bg-gradient-to-br from-pink-brand to-pink-mid text-white">
+        <div className="max-w-[1200px] mx-auto flex flex-col md:flex-row items-center justify-between gap-5 md:gap-4">
           <div className="text-center md:text-left">
-            <h2 className="font-display text-3xl md:text-4xl font-bold mb-2">{p.cta.title}</h2>
-            <p className="text-white/90 max-w-[600px]" style={{ textAlign: 'justify' }}>{p.cta.text}</p>
+            <h2 className="font-display text-2xl md:text-4xl font-bold mb-2">{p.cta.title}</h2>
+            <p className="text-white/90 max-w-[600px] mx-auto md:mx-0">{p.cta.text}</p>
           </div>
           <Link
             to="/get-involved/donate-online"
-            className="inline-flex items-center gap-2 bg-white text-pink-brand px-8 py-4 rounded-full font-bold shadow-lg hover:-translate-y-0.5 transition shrink-0"
+            className="inline-flex w-full md:w-auto items-center justify-center gap-2 bg-white text-pink-brand px-8 py-4 rounded-full font-bold shadow-lg hover:-translate-y-0.5 transition shrink-0"
           >
             <i className="fas fa-heart"></i> {p.cta.btn}
           </Link>
@@ -202,11 +203,11 @@ export default function ProjectDetail() {
       {/* Lightbox */}
       {lightbox && (
         <div
-          className="fixed inset-0 z-[2000] bg-black/85 flex items-center justify-center p-5"
+          className="fixed inset-0 z-[2000] bg-black/85 flex items-center justify-center p-4 sm:p-5"
           onClick={() => setLightbox(null)}
         >
           <button
-            className="absolute top-5 right-6 text-white text-4xl hover:text-pink-brand"
+            className="absolute top-[max(0.75rem,env(safe-area-inset-top))] right-3 h-11 w-11 flex items-center justify-center rounded-full bg-black/30 text-white text-3xl md:text-4xl hover:text-pink-brand"
             onClick={() => setLightbox(null)}
             aria-label="Close"
           >
